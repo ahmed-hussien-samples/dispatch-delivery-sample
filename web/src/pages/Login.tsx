@@ -15,7 +15,10 @@ export function Login() {
   const [demo, setDemo] = useState<{ email: string; role: string }[]>([]);
   useEffect(() => { api('/public').then((p) => setDemo(p.demoUsers)).catch(() => {}); }, []);
   return (
-    <div className="flex min-h-full items-center justify-center p-4">
+    <div className="grid min-h-full lg:grid-cols-2">
+      <div className="relative hidden lg:block"><img src={import.meta.env.BASE_URL + 'img/courier.jpg'} alt="" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-x-0 bottom-0 bg-black/70 p-8 text-white"><div className="text-3xl font-bold">{l(config.brand.name)}</div><p className="mt-1 text-white/80">{l(config.brand.tagline)}</p></div></div>
+      <div className="relative flex items-center justify-center p-4">
       <div className="absolute end-3 top-3 flex gap-2">
         {config.languages.enabled.length > 1 && <Button variant="outline" size="sm" onClick={() => setLang(lang === 'en' ? 'ar' : 'en')}>{lang === 'en' ? 'العربية' : 'English'}</Button>}
         <Button variant="outline" size="sm" aria-label={t('theme')} onClick={toggle}>{mode === 'dark' ? <Sun size={16} /> : <Moon size={16} />}</Button>
@@ -39,6 +42,7 @@ export function Login() {
               <li key={d.email}><button type="button" className="cursor-pointer underline" dir="ltr" onClick={() => { setEmail(d.email); setPassword('demo1234'); }}>{d.email}</button> <span className="opacity-70">({config.roles.find((r) => r.key === d.role)?.label[lang] ?? d.role})</span></li>))}</ul>
           </div>)}
       </Card>
+      </div>
     </div>
   );
 }

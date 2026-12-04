@@ -13,3 +13,6 @@ Each browser gets its own private demo workspace, seeded on first visit. "Reset 
 Live: https://ahmed-hussien-samples.github.io/dispatch-delivery-sample/
 
 Run: `cd web && npm i && VITE_API_URL=<api url> npm run dev`. API secrets: DATABASE_URL, ADMIN_KEY, SESSION_SECRET. Demo-only password hashing, not for real accounts.
+
+## Image credits
+Login photo: "Moscow, Yandex.Go courier, Sept 2025 01.jpg" by Retired electrician, CC0, https://commons.wikimedia.org/wiki/File:Moscow,_Yandex.Go_courier,_Sept_2025_01.jpg (cropped).
