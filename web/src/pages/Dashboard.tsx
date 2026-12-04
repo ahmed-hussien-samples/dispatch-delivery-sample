@@ -40,13 +40,13 @@ export function Dashboard({ entities }: { entities: Entity[] }) {
     if (next === 'delivered' && o.payment === 'cod') body.cod_collected = o.total;
     try { await api(`/e/orders/${o.id}`, { method: 'PUT', body }); await load(); } finally { setBusy(''); }
   };
-  const stat = (v: string | number, label: string) => (<div className="flex-1 border-s ps-4 first:border-s-0 first:ps-0"><div className="text-2xl font-bold tabular-nums sm:text-3xl">{v}</div><div className="text-xs text-muted-foreground sm:text-sm">{label}</div></div>);
+  const stat = (v: string | number, label: string) => (<div className="min-w-0 sm:flex-1 sm:border-s sm:ps-4 sm:first:border-s-0 sm:first:ps-0"><div className="text-2xl font-bold tabular-nums sm:text-3xl">{v}</div><div className="text-xs text-muted-foreground sm:text-sm">{label}</div></div>);
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div><h1 className="text-2xl font-bold tracking-tight">{lang === 'ar' ? 'لوحة التوصيل' : 'Dispatch board'}</h1>
           <p className="text-sm text-muted-foreground">{new Intl.DateTimeFormat(lang === 'ar' ? 'ar-EG' : 'en-GB', { dateStyle: 'full' }).format(new Date())}</p></div>
-        <div className="flex min-w-0 flex-1 gap-4 rounded-lg border bg-card p-4 sm:max-w-2xl">
+        <div className="grid w-full min-w-0 grid-cols-2 gap-x-4 gap-y-4 rounded-lg border bg-card p-4 sm:flex sm:max-w-2xl sm:flex-1">
           {stat(open.length, lang === 'ar' ? 'طلبات مفتوحة' : 'Open orders')}
           {stat(orders.filter((o) => o.status === 'out').length, lang === 'ar' ? 'في الطريق' : 'On the road')}
           {stat(money(cod), lang === 'ar' ? 'تحصيل عند الاستلام' : 'COD collected')}
